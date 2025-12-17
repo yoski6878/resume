@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Yoseph Kinfu — Senior Consultant | Senior Salesforce Developer | Solution Architect" />
+  <title>Yoseph Kinfu — Resume</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --ink:#111827;
+      --muted:#6b7280;
+      --panel:#374151;        /* dark slate */
+      --panel-ink:#f9fafb;    /* near-white */
+      --panel-muted:#cbd5e1;
+      --rule:rgba(255,255,255,.14);
+      --rule2:#e5e7eb;
+      --accent:#111827;
+      --max: 980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:#f3f4f6;
+      color:var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.45;
+    }
+
+    /* Page */
+    .sheet{
+      max-width:var(--max);
+      margin: 24px auto;
+      background:var(--bg);
+      box-shadow: 0 10px 26px rgba(0,0,0,.08);
+      border-radius: 14px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 920px;
+    }
+
+    /* Left panel */
+    aside{
+      background:var(--panel);
+      color:var(--panel-ink);
+      padding: 28px 22px;
+    }
+    .photo-wrap{
+      display:flex;
+      justify-content:center;
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+    .photo{
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      border: 6px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.20), rgba(255,255,255,0) 55%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.02);
+    }
+    .photo .hint{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--panel-muted);
+    }
+
+    .panel-section{
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+    .panel-title{
+      font-size: 22px;
+      letter-spacing:.01em;
+      margin: 0 0 10px 0;
+      font-weight: 800;
+    }
+    .panel-item{
+      margin: 10px 0;
+    }
+    .label{
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing:.02em;
+      text-transform: none;
+      margin: 0 0 2px 0;
+      color: var(--panel-ink);
+    }
+    .value{
+      font-size: 13px;
+      color: var(--panel-muted);
+      margin: 0;
+      word-break: break-word;
+    }
+    .value a{ color: var(--panel-muted); text-decoration:none }
+    .value a:hover{ text-decoration:underline }
+
+    .bullets{
+      margin: 10px 0 0 0;
+      padding: 0 0 0 16px;
+      color: var(--panel-muted);
+      font-size: 13px;
+    }
+    .bullets li{ margin: 7px 0 }
+
+    /* Right content */
+    main{
+      padding: 30px 34px 34px;
+    }
+    header{
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--rule2);
+      margin-bottom: 16px;
+    }
+    h1{
+      margin:0;
+      font-size: 44px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .headline{
+      margin: 8px 0 0 0;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .summary{
+      margin-top: 10px;
+      color:#374151;
+      font-size: 13.5px;
+      max-width: 68ch;
+    }
+
+    .section{
+      margin-top: 18px;
+    }
+    .section h2{
+      margin:0 0 10px 0;
+      font-size: 22px;
+      letter-spacing:.01em;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .divider{
+      height:2px;
+      background: var(--rule2);
+      margin: 8px 0 10px;
+    }
+
+    /* Timeline experience */
+    .timeline{
+      position:relative;
+      margin-top: 6px;
+      padding-left: 22px;
+    }
+    .timeline:before{
+      content:"";
+      position:absolute;
+      top: 2px;
+      bottom: 4px;
+      left: 6px;
+      width: 2px;
+      background: var(--rule2);
+    }
+    .event{
+      position:relative;
+      padding: 0 0 14px 0;
+      margin-left: 8px;
+    }
+    .event:last-child{ padding-bottom: 0; }
+    .dot{
+      position:absolute;
+      left: -18px;
+      top: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #9ca3af;
+    }
+    .event-top{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:baseline;
+    }
+    .dates{
+      font-weight: 900;
+      color:#6b7280;
+      font-size: 12px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      min-width: 110px;
+    }
+    .company{
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .role{
+      font-weight: 800;
+      color:#374151;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .location{
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .event p{
+      margin: 8px 0 0 0;
+      color:#4b5563;
+      font-size: 13.2px;
+    }
+    .event ul{
+      margin: 8px 0 0 0;
+      padding-left: 18px;
+      color:#4b5563;
+      font-size: 13.2px;
+    }
+    .event li{ margin: 6px 0; }
+
+    /* References (optional) */
+    .refs{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+      margin-top: 10px;
+    }
+    .ref{
+      border-top: 1px solid var(--rule2);
+      padding-top: 10px;
+    }
+    .ref strong{display:block}
+    .ref span{display:block; color:var(--muted); font-size: 12.5px; margin-top: 2px}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .sheet{grid-template-columns: 1fr}
+      aside{border-bottom: 1px solid rgba(0,0,0,.06)}
+    }
+
+    /* Print */
+    @media print{
+      body{background:#fff}
+      .sheet{
+        box-shadow:none;
+        margin:0;
+        border-radius:0;
+        max-width: 100%;
+        grid-template-columns: 320px 1fr;
+        min-height: auto;
+      }
+      a{color:inherit; text-decoration:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sheet" role="document" aria-label="Resume">
+    <aside>
+      <div class="photo-wrap">
+        <div class="photo" aria-label="Profile photo">
+          <!-- Replace photo.jpg with your headshot file (or remove the <img> to show the placeholder) -->
+          <!-- <img src="photo.jpg" alt="Yoseph Kinfu headshot" /> -->
+          <div class="hint">Add your photo:<br/>photo.jpg</div>
+        </div>
+      </div>
+
+      <div class="panel-section" style="border-top:0;padding-top:0;margin-top:0">
+        <div class="panel-title">Contact</div>
+
+        <div class="panel-item">
+          <div class="label">Phone</div>
+          <p class="value">(301) 357-3615</p>
+        </div>
+
+        <div class="panel-item">
+          <div class="label">Email</div>
+          <p class="value"><a href="mailto:Yosephkinfu@gmail.com">Yosephkinfu@gmail.com</a></p>
+        </div>
+
+        <div class="panel-item">
+          <div class="label">Address</div>
+          <p class="value">Silver Spring, MD 20906</p>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Education</div>
+
+        <div class="panel-item">
+          <div class="label">B.S. Computer Science</div>
+          <p class="value">University of Maryland (UMUC)</p>
+        </div>
+
+        <div class="panel-item" style="margin-top:12px">
+          <div class="label">Project Management Certificate</div>
+          <p class="value">University of Maryland (UMUC)</p>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Expertise</div>
+        <ul class="bullets">
+          <li>Salesforce Architecture & Delivery</li>
+          <li>Apex, Triggers, LWC, OmniStudio</li>
+          <li>Flow Automation & Approvals</li>
+          <li>Experience Cloud Portals</li>
+          <li>REST/SOAP API Integrations</li>
+          <li>Adobe Sign & DocuSign</li>
+          <li>Data Migration & Governance</li>
+          <li>Security (OWD/FLS/Sharing)</li>
+        </ul>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">Certifications</div>
+        <ul class="bullets">
+          <li>Administrator • Advanced Admin</li>
+          <li>Platform Developer I & II</li>
+          <li>Sales Cloud • Service Cloud Consultant</li>
+          <li>Sharing & Visibility Designer</li>
+          <li>Data Architecture & Management Designer</li>
+          <li>Solution Architect</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <h1>Yoseph Kinfu</h1>
+        <div class="headline">Senior Consultant • Senior Salesforce Developer • Solution Architect</div>
+        <p class="summary">
+          Senior Salesforce Developer and Solution Architect with 6+ years of experience designing and delivering enterprise Salesforce solutions.
+          Deep expertise across Sales Cloud, Service Cloud, Health Cloud, Financial Services Cloud, Experience Cloud, and OmniStudio.
+          Proven leader in architecture design, hands-on development, integrations (REST/SOAP), and data migrations in Agile environments.
+        </p>
+      </header>
+
+      <section class="section" aria-label="Experience">
+        <h2>Experience</h2>
+        <div class="divider"></div>
+
+        <div class="timeline">
+          <div class="event">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="event-top">
+              <div class="dates">2018 – Present</div>
+              <div>
+                <div class="company">Deloitte</div>
+                <div class="location">Roslyn, VA</div>
+                <div class="role">Senior Consultant | Senior Salesforce Developer | Solution Architect</div>
+              </div>
+            </div>
+            <ul>
+              <li>Led solution architecture and hands-on development for enterprise Salesforce implementations.</li>
+              <li>Designed and delivered solutions across Sales, Service, Health Cloud, and Financial Services Cloud.</li>
+              <li>Built scalable Apex/LWC frameworks and OmniStudio guided experiences to improve adoption.</li>
+              <li>Delivered Experience Cloud portals for public and internal users.</li>
+              <li>Integrated Salesforce using REST/SOAP APIs; implemented Adobe Sign and DocuSign automation.</li>
+              <li>Led data migrations from legacy platforms (e.g., Siebel); enforced security architecture and mentored developers.</li>
+            </ul>
+          </div>
+
+          <div class="event">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="event-top">
+              <div class="dates">2014 – 2018</div>
+              <div>
+                <div class="company">Sodexo Inc.</div>
+                <div class="location">Gaithersburg, MD</div>
+                <div class="role">Salesforce Developer / Administrator</div>
+              </div>
+            </div>
+            <ul>
+              <li>Delivered full SDLC Salesforce solutions supporting Legal and enterprise business teams.</li>
+              <li>Built custom objects, Apex logic, Lightning components, workflows, and approval processes.</li>
+              <li>Implemented Apttus CLM with contract automation using X-Author and Adobe Sign.</li>
+              <li>Designed Salesforce security models and executive dashboards; led data migrations and production support.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Key Skills">
+        <h2>Key Skills</h2>
+        <div class="divider"></div>
+        <p style="margin:0;color:#4b5563;font-size:13.2px">
+          Sales Cloud • Service Cloud • Health Cloud • Financial Services Cloud • Experience Cloud • OmniStudio • Apex • LWC • Flow •
+          REST/SOAP APIs • Adobe Sign • DocuSign • Data Loader • Sharing & Visibility • Agile/Scrum
+        </p>
+      </section>
+
+      <!-- Optional: add references (keep off if you prefer a tighter one-pager) -->
+      <!--
+      <section class="section" aria-label="References">
+        <h2>References</h2>
+        <div class="divider"></div>
+        <div class="refs">
+          <div class="ref">
+            <strong>Name Here</strong>
+            <span>Title / Company</span>
+            <span>Phone • Email</span>
+          </div>
+          <div class="ref">
+            <strong>Name Here</strong>
+            <span>Title / Company</span>
+            <span>Phone • Email</span>
+          </div>
+        </div>
+      </section>
+      -->
+    </main>
+  </div>
+</body>
+</html>
